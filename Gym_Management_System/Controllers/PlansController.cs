@@ -58,5 +58,46 @@ namespace Gym_Management_System.Controllers
             return View(_plan);
 
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit([FromRoute] int id,EditViewModel newPlan , CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(newPlan);
+            }
+            var plan = await _planRepository.GetById(id, ct);
+            if (plan is null || !plan.IsActive)
+            {
+                TempData["ErrorMessage"] = "Can't Update Plan.";
+                return RedirectToAction(nameof(Index));
+            }
+            var isPlanHasMembers = await _membershipRepository.AnyAsync(m =>
+            m.PlanId == id && DateTime.Now < m.EndDate
+            , ct);
+            if (isPlanHasMembers)
+            {
+                TempData["ErrorMessage"] = "Can't edit this plan.";
+                return RedirectToAction(nameof(Index));
+            }
+            plan.Description = newPlan.Description;
+            plan.CreatedAt = DateTime.Now;
+            plan.DurationDays = newPlan.DurationDays;
+            plan.Price = newPlan.Price;
+
+            var result = await _planRepository.UpdateAsync(ct) > 0;
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Updated Successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Fail to update plan.");
+                return RedirectToAction(nameof(Index));
+            }
+
+        }
+
     }
 }
