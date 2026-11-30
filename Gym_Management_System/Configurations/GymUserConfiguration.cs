@@ -14,6 +14,9 @@ namespace Gym_Management_System.Configurations
             builder.Property(B => B.Email).HasColumnType("varchar").HasMaxLength(100);
             builder.Property(B => B.Phone).HasColumnType("varchar").HasMaxLength(11);
             builder.Property(B => B.DateOfBirth).HasDefaultValueSql("GETDATE()");
+            builder.Property(B => B.Gender)
+            .HasConversion<string>()
+            .HasMaxLength(10);
             builder.ComplexProperty(B => B.Address);
             builder.HasIndex(B=> B.Email).IsUnique();
             builder.HasIndex(B=> B.Phone).IsUnique();

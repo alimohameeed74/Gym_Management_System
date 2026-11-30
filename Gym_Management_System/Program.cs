@@ -1,6 +1,8 @@
 using Gym_Management_System.Contexts;
 using Gym_Management_System.Repositories.Classes;
 using Gym_Management_System.Repositories.Interfaces;
+using Gym_Management_System.Services.Classes;
+using Gym_Management_System.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym_Management_System
@@ -19,6 +21,8 @@ namespace Gym_Management_System
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
 
 

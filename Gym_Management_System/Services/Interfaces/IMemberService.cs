@@ -1,0 +1,11 @@
+﻿using Gym_Management_System.Entities.Classes;
+using Gym_Management_System.ViewModels.Members;
+
+namespace Gym_Management_System.Services.Interfaces
+{
+    public interface IMemberService
+    {
+        //Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
+        Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default);
+    }
+}

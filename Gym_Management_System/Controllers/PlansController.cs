@@ -58,6 +58,8 @@ namespace Gym_Management_System.Controllers
             return View(_plan);
 
         }
+        
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([FromRoute] int id,EditViewModel newPlan , CancellationToken ct = default)
@@ -77,11 +79,11 @@ namespace Gym_Management_System.Controllers
             , ct);
             if (isPlanHasMembers)
             {
-                TempData["ErrorMessage"] = "Can't edit this plan.";
+                TempData["ErrorMessage"] = "Can't Update Plan.";
                 return RedirectToAction(nameof(Index));
             }
             plan.Description = newPlan.Description;
-            plan.CreatedAt = DateTime.Now;
+            plan.UpdatedAt = DateTime.Now;
             plan.DurationDays = newPlan.DurationDays;
             plan.Price = newPlan.Price;
 
@@ -99,5 +101,27 @@ namespace Gym_Management_System.Controllers
 
         }
 
+        public async Task<IActionResult>  ToggleStatus(int id, CancellationToken ct)
+        {
+            var plan = await _planRepository.GetById(id, ct);
+            if(plan is null || await _membershipRepository.AnyAsync(m => m.PlanId == id, ct))
+            {
+                TempData["ErrorMessage"] = "Can't Toggle Plan.";
+                return RedirectToAction(nameof(Index));
+            }
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+            var result =  await _planRepository.UpdateAsync(ct) > 0;
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Toggeled Successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Fail to toggle plan.");
+                return RedirectToAction(nameof(Index));
+            }
+        }
     }
 }

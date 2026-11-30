@@ -8,5 +8,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<Plan?> GetById(int id, CancellationToken ct = default);
 
         Task<int> UpdateAsync(CancellationToken ct = default);
+
+  
     }
 }
