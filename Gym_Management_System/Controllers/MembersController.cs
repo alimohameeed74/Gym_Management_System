@@ -1,4 +1,5 @@
 ﻿using Gym_Management_System.Services.Interfaces;
+using Gym_Management_System.ViewModels.Members;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym_Management_System.Controllers
@@ -16,5 +17,10 @@ namespace Gym_Management_System.Controllers
             var members = await _memberService.GetAllMembersAsync(ct);
             return View(members);
         }
+
+        //public async Task<MemberViewModel> Details(int id, CancellationToken ct = default)
+        //{
+
+        //}
     }
 }

@@ -10,6 +10,9 @@ namespace Gym_Management_System.Configurations
         {
             base.Configure(builder);
             builder.Property(B => B.HireDate).HasDefaultValueSql("GETDATE()");
+            builder.Property(B => B.Specialization)
+            .HasConversion<string>()
+            .HasMaxLength(20);
             builder.ToTable(T =>
             {
                 T.HasCheckConstraint("SpecializationValues", "Specialization in ('StrengthTraining','Yoga','Nutrition')");
