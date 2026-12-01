@@ -1,4 +1,5 @@
 using Gym_Management_System.Contexts;
+using Gym_Management_System.Profiles;
 using Gym_Management_System.Repositories.Classes;
 using Gym_Management_System.Repositories.Interfaces;
 using Gym_Management_System.Services.Classes;
@@ -20,9 +21,15 @@ namespace Gym_Management_System
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MemberProfile());
+                config.AddProfile(new PlanProfile());
+            });
 
 
 

@@ -7,7 +7,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<IEnumerable<Plan>> GellAll(CancellationToken ct = default);
         Task<Plan?> GetById(int id, CancellationToken ct = default);
 
-        Task<int> UpdateAsync(CancellationToken ct = default);
+        Task<int> Update(CancellationToken ct = default);
 
   
     }
