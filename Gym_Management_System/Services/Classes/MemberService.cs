@@ -23,5 +23,18 @@ namespace Gym_Management_System.Services.Classes
             return _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>(members);
         }
 
+        public async Task<MemberDetailsViewModel?> GetMemberByIdAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetMemberById(id, ct);
+            if (member is null) return null;
+            var memberViewModel = _mapper.Map<Member, MemberDetailsViewModel>(member);
+            var membership = member.Memberships.FirstOrDefault();
+            if(membership is not null)
+            {
+                memberViewModel.Status = membership.StartDate <= DateTime.Now ? "Active" : "Upcomming";
+            }
+            return memberViewModel;
+
+        }
     }
 }

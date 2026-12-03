@@ -18,9 +18,15 @@ namespace Gym_Management_System.Controllers
             return View(members);
         }
 
-        //public async Task<MemberViewModel> Details(int id, CancellationToken ct = default)
-        //{
-
-        //}
+        public async Task<IActionResult> Details(int id, CancellationToken ct = default)
+        {
+            var member = await _memberService.GetMemberByIdAsync(id, ct);
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
     }
 }

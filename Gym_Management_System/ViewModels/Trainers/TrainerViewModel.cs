@@ -11,9 +11,10 @@ namespace Gym_Management_System.ViewModels.Trainers
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
         public string Phone { get; set; } = null!;
-        public Address Address { get; set; } = null!;
-        public DateOnly DateOfBirth { get; set; }
-        public Gender Gender { get; set; }
-        public Specialization Specialization { get; set; }
+        public string Address { get; set; } = null!;
+        public string DateOfBirth { get; set; } = null!;
+        public string HireDate { get; set; } = null!;
+        public string Gender { get; set; } = null!;
+        public string Specialization { get; set; } = null!;
     }
 }

@@ -3,16 +3,15 @@ using Gym_Management_System.Entities.Enums;
 
 namespace Gym_Management_System.ViewModels.Members
 {
-    public class MemberDetailsViewModel
+    public class MemberDetailsViewModel: MemberViewModel
     {
-        public int Id { get; set; }
-        public string Name { get; set; } = null!;
-        public string Email { get; set; } = null!;
-        public string Phone { get; set; } = null!;
-        public Gender Gender { get; set; }
-        public string? photo { get; set; }
-        public Address Address { get; set; } = null!;
-        public DateOnly DateOfBirth { get; set; }
+        public string Address { get; set; } = null!;
+        public string DateOfBirth { get; set; } = null!;
+
+        public string? PlanName { get; set; }
+        public string Status { get; set; } = null!;
+        public string StartDate { get; set; } = null!;
+        public string EndDate { get; set; } = null!;
 
 
     }

@@ -23,5 +23,12 @@ namespace Gym_Management_System.Services.Classes
             return _mapper.Map<IEnumerable<Trainer>, IEnumerable<TrainerViewModel>>(trainers);
 
         }
+        public async Task<TrainerViewModel?> GetByIdAsync(int id,CancellationToken ct = default)
+        {
+            var trainer =  await _trainerRepository.GetTrainerById(id,ct);
+            if (trainer is null) return null;
+            return _mapper.Map<Trainer, TrainerViewModel>(trainer);
+
+        }
     }
 }

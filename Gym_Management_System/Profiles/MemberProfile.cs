@@ -10,12 +10,32 @@ namespace Gym_Management_System.Profiles
         public MemberProfile()
         {
             MemberToMemberView();
+            MemberToMemberDetailsViewModel();
         }
 
         private void MemberToMemberView()
         {
+            // Member to MemberViewModel
             CreateMap<Member, MemberViewModel>().ForMember(dest => dest.Gender,
                 opt => opt.MapFrom(src => src.Gender.ToString()));
+
+        }
+        private void MemberToMemberDetailsViewModel()
+        {
+            // Member to MemberDetailsViewModel
+            CreateMap<Member, MemberDetailsViewModel>().ForMember(dest => dest.Gender,
+                opt => opt.MapFrom(src => src.Gender.ToString()))
+              .ForMember(dest => dest.Address,
+            opt => opt.MapFrom(src => $"{src.Address.BuildingNumber}-{src.Address.Street}-{src.Address.City}"))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(
+                    src => src.Memberships.Select(m => m.Plan.Name).FirstOrDefault()
+                    ))
+                .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.Memberships
+                .Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
+                .ForMember(dest => dest.EndDate, opt => opt.MapFrom(src => src.Memberships
+                .Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
+                .ForMember(dest => dest.Status, opt => opt.Ignore());
+
         }
     }
 }

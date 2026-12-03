@@ -6,5 +6,6 @@ namespace Gym_Management_System.Services.Interfaces
     public interface IMemberService
     {
         Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
+        Task<MemberDetailsViewModel?> GetMemberByIdAsync(int id, CancellationToken ct = default);
     }
 }

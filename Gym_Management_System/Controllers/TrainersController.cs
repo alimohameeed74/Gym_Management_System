@@ -1,5 +1,6 @@
 ﻿using Gym_Management_System.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace Gym_Management_System.Controllers
 {
@@ -15,6 +16,17 @@ namespace Gym_Management_System.Controllers
         {
             var trainers = await _trainerService.GetAllAsync();
             return View(trainers);
+        }
+
+        public async Task<IActionResult> Details(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerService.GetByIdAsync(id, ct);
+            if(trainer is null)
+            {
+                TempData["ErrorMessage"] = "Trainer Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
         }
     }
 }

@@ -4,17 +4,18 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Gym_Management_System.Configurations
 {
-    public class MembershipConfiguration : BaseClassConfiguration<Membership>,IEntityTypeConfiguration<Membership>
+    public class MembershipConfiguration : IEntityTypeConfiguration<Membership>
     {
-        public new void Configure(EntityTypeBuilder<Membership> builder)
+        public  void Configure(EntityTypeBuilder<Membership> builder)
         {
-            base.Configure(builder);
+            builder.HasKey(B => new { B.MemberId , B.PlanId});
             builder.Property(B => B.StartDate).HasDefaultValueSql("GETDATE()");
             builder.ToTable(T =>
             {
                 T.HasCheckConstraint("EndDateValues", "EndDate > StartDate");
 
             });
+            builder.Property(B => B.CreatedAt).HasDefaultValueSql("GETDATE()");
             builder.HasOne(B => B.Member)
                 .WithMany(M => M.Memberships)
                 .HasForeignKey(B => B.MemberId)
