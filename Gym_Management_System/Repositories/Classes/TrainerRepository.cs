@@ -2,6 +2,7 @@
 using Gym_Management_System.Entities.Classes;
 using Gym_Management_System.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Gym_Management_System.Repositories.Classes
 {
@@ -13,6 +14,18 @@ namespace Gym_Management_System.Repositories.Classes
         {
             _dbContext = dbContext;
         }
+
+        public async Task<int> Add(Trainer trainer, CancellationToken ct = default)
+        {
+            _dbContext.Trainers.Add(trainer);
+            return await Update(ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default)
+        {
+            return await _dbContext.Trainers.AnyAsync(expression, ct);
+        }
+
         public async Task<IEnumerable<Trainer>> GetAllTrainers(CancellationToken ct = default)
         {
             return await _dbContext.Trainers.AsNoTracking().ToListAsync(); 
@@ -21,6 +34,19 @@ namespace Gym_Management_System.Repositories.Classes
         public async Task<Trainer?> GetTrainerById(int id, CancellationToken ct = default)
         {
             return await _dbContext.Trainers.FindAsync([id], ct);
+        }
+
+        public async Task<int> Update(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
     }
 }

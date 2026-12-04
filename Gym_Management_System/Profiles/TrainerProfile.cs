@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Gym_Management_System.Entities.BaseEntities;
 using Gym_Management_System.Entities.Classes;
 using Gym_Management_System.ViewModels.Members;
 using Gym_Management_System.ViewModels.Trainers;
@@ -11,6 +12,7 @@ namespace Gym_Management_System.Profiles
         public TrainerProfile()
         {
             TrainerToTrainerView();
+            CreateTrainerViewModelToTrainer();
         }
 
         private void TrainerToTrainerView()
@@ -28,6 +30,16 @@ namespace Gym_Management_System.Profiles
             opt => opt.MapFrom(src => src.HireDate.ToString("yyyy-MM-dd")));
 
 
+        }
+        private void CreateTrainerViewModelToTrainer()
+        {
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+                }));
         }
     }
 }

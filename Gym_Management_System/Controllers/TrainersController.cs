@@ -1,4 +1,6 @@
-﻿using Gym_Management_System.Services.Interfaces;
+﻿using Gym_Management_System.Entities.Classes;
+using Gym_Management_System.Services.Interfaces;
+using Gym_Management_System.ViewModels.Trainers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
@@ -27,6 +29,25 @@ namespace Gym_Management_System.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(trainer);
+        }
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create (CreateTrainerViewModel trainer, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid) return View(trainer);
+            var result = await _trainerService.AddAsync(trainer, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Trainer Added Successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Email or Phone Exists or Trainer is not old enough";
+                return RedirectToAction(nameof(Index));
+            }
         }
     }
 }

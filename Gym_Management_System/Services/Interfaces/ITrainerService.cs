@@ -1,4 +1,5 @@
-﻿using Gym_Management_System.ViewModels.Trainers;
+﻿using Gym_Management_System.ViewModels.Members;
+using Gym_Management_System.ViewModels.Trainers;
 
 namespace Gym_Management_System.Services.Interfaces
 {
@@ -6,5 +7,8 @@ namespace Gym_Management_System.Services.Interfaces
     {
         Task<IEnumerable<TrainerViewModel>> GetAllAsync(CancellationToken ct = default);
         Task<TrainerViewModel?> GetByIdAsync(int id,CancellationToken ct = default);
+
+        Task<bool> AddAsync(CreateTrainerViewModel trainer, CancellationToken ct = default);
+
     }
 }

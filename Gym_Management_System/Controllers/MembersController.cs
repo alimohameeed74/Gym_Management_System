@@ -28,5 +28,26 @@ namespace Gym_Management_System.Controllers
             }
             return View(member);
         }
+
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create (CreateMemberViewModel member,CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid) return View(member);
+            var result = await _memberService.AddAsync(member, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "Member Added Successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Email or Phone Exists or Member is not old enough";
+                return RedirectToAction(nameof(Index));
+
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Gym_Management_System.Entities.BaseEntities;
 using Gym_Management_System.Entities.Classes;
 using Gym_Management_System.ViewModels.Members;
 
@@ -11,6 +12,7 @@ namespace Gym_Management_System.Profiles
         {
             MemberToMemberView();
             MemberToMemberDetailsViewModel();
+            CreateMemberViewModelToMember();
         }
 
         private void MemberToMemberView()
@@ -36,6 +38,17 @@ namespace Gym_Management_System.Profiles
                 .Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
                 .ForMember(dest => dest.Status, opt => opt.Ignore());
 
+        }
+
+        private void CreateMemberViewModelToMember()
+        {
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+                }));
         }
     }
 }
