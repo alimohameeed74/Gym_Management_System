@@ -9,6 +9,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<Member?> GetMemberById(int id, CancellationToken ct = default);
         Task <int> Update(CancellationToken ct= default);
         Task<int> Add(Member member, CancellationToken ct = default);
+        Task<int> Delete(Member member, CancellationToken ct = default);
 
         Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default);
 

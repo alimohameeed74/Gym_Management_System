@@ -13,11 +13,14 @@ namespace Gym_Management_System.Services.Classes
     {
         private readonly ITrainerRepository _trainerRepository;
         private readonly IMapper _mapper;
+        private readonly ISessionRepository _sessionRepository;
 
-        public TrainerService(ITrainerRepository trainerRepository, IMapper mapper)
+        public TrainerService(ITrainerRepository trainerRepository, IMapper mapper,
+            ISessionRepository sessionRepository)
         {
             _trainerRepository = trainerRepository;
             _mapper = mapper;
+            _sessionRepository = sessionRepository;
         }
 
         public async Task<bool> AddAsync(CreateTrainerViewModel trainer, CancellationToken ct = default)
@@ -29,6 +32,17 @@ namespace Gym_Management_System.Services.Classes
             var trainer_ = _mapper.Map<CreateTrainerViewModel, Trainer>(trainer);
             var result = await _trainerRepository.Add(trainer_, ct) > 0;
             return result;
+        }
+
+        public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetTrainerById(id, ct);
+            if (trainer is null) return false;
+            if(await _sessionRepository.AnyAsync(s => s.TrainerId == id && DateTime.Now < s.EndDate))
+            {
+                return false;
+            }
+            return await _trainerRepository.Delete(trainer, ct) > 0;
         }
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllAsync(CancellationToken ct = default)

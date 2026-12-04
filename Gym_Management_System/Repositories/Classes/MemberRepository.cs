@@ -37,6 +37,11 @@ namespace Gym_Management_System.Repositories.Classes
             _dbContext.Members.Add(member);
             return await Update(ct);
         }
+        public async Task<int> Delete(Member member, CancellationToken ct = default)
+        {
+            _dbContext.Members.Remove(member);
+            return await Update(ct);
+        }
 
         public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
         {

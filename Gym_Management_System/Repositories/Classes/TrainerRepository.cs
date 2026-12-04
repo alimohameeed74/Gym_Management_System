@@ -21,6 +21,12 @@ namespace Gym_Management_System.Repositories.Classes
             return await Update(ct);
         }
 
+        public async Task<int> Delete(Trainer trainer, CancellationToken ct = default)
+        {
+            _dbContext.Trainers.Remove(trainer);
+            return await Update(ct);
+        }
+
         public async Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default)
         {
             return await _dbContext.Trainers.AnyAsync(expression, ct);
