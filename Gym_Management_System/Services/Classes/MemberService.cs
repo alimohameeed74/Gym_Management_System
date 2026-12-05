@@ -42,6 +42,13 @@ namespace Gym_Management_System.Services.Classes
             return await _memberRepository.Delete(member, ct) > 0;
         }
 
+        public async Task<bool> EditAsync( Member model ,CancellationToken ct = default)
+        {
+            if (await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Id != model.Id)
+              || await _memberRepository.AnyAsync(m => m.Phone == model.Phone && m.Id != model.Id)) return false;
+            return await _memberRepository.Edit(model,ct) > 0;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var members = await _memberRepository.GetAllMembers(ct);
@@ -62,5 +69,23 @@ namespace Gym_Management_System.Services.Classes
             return memberViewModel;
 
         }
+        
+        public async Task<Member?> GetMemberDetailsByIdAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetMemberById(id, ct);
+            if (member is null) return null;
+            return member;
+        }
+
+        public async Task<UpdateMemberViewModel?> GetMemberDetailsToUpdateByIdAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetMemberById(id, ct);
+            if (member is null) return null;
+            var memberViewModel = _mapper.Map<Member, UpdateMemberViewModel>(member);
+      
+            return memberViewModel;
+        }
+
+
     }
 }

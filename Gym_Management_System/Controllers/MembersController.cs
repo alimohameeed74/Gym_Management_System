@@ -77,5 +77,55 @@ namespace Gym_Management_System.Controllers
                 return RedirectToAction(nameof(Index));
             }
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var member = await _memberService.GetMemberDetailsToUpdateByIdAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Can't Edit Member";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return View(member);
+            }
+        }
+
+        [HttpPost, ActionName("Edit")]
+
+        public async Task<IActionResult> ConfirmedEdit([FromRoute] int id,UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var member = await _memberService.GetMemberDetailsByIdAsync(id, ct);
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = "Can't Edit Member.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                member.Email = model.Email;
+                member.Phone = model.Phone;
+                member.Address.BuildingNumber = model.BuildingNumber;
+                member.Address.City = model.City;
+                member.Address.Street = model.Street;
+                member.UpdatedAt = DateTime.Now;
+                var result = await _memberService.EditAsync(member, ct);
+                if(result)
+                {
+                    TempData["SuccessMessage"] = "Member Updated Successfully.";
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Can't Edit Member, Email or Phone Exists.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+            }
+        }
     }
 }

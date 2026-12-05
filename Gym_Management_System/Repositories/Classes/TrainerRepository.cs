@@ -54,5 +54,11 @@ namespace Gym_Management_System.Repositories.Classes
                 return 0;
             }
         }
+
+        public async Task<int> Edit(Trainer updatedTrainer, CancellationToken ct = default)
+        {
+            _dbContext.Trainers.Update(updatedTrainer);
+            return await Update(ct);
+        }
     }
 }

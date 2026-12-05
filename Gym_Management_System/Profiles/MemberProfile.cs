@@ -13,6 +13,8 @@ namespace Gym_Management_System.Profiles
             MemberToMemberView();
             MemberToMemberDetailsViewModel();
             CreateMemberViewModelToMember();
+            MemberToUpdateMemberViewModel();
+            UpdateMemberViewModelToMember();
         }
 
         private void MemberToMemberView()
@@ -49,6 +51,25 @@ namespace Gym_Management_System.Profiles
                     City = src.City,
                     Street = src.Street
                 }));
+        }
+
+        private void MemberToUpdateMemberViewModel()
+        {
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
+        }
+        private void UpdateMemberViewModelToMember()
+        {
+            CreateMap<UpdateMemberViewModel, Member>()
+                  .ForMember(dest => dest.Name, opt => opt.Ignore())
+                  .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                  {
+                      BuildingNumber = src.BuildingNumber,
+                      City = src.City,
+                      Street = src.Street
+                  }));
         }
     }
 }

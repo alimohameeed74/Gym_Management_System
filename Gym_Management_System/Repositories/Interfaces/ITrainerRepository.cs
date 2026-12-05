@@ -11,6 +11,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<int> Update(CancellationToken ct = default);
         Task<int> Add(Trainer trainer, CancellationToken ct = default);
         Task<int> Delete(Trainer trainer, CancellationToken ct = default);
+        Task<int> Edit(Trainer updatedTrainer, CancellationToken ct = default);
 
         Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default);
     }
