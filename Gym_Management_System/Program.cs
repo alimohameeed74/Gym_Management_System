@@ -23,16 +23,21 @@ namespace Gym_Management_System
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MemberProfile());
                 config.AddProfile(new PlanProfile());
                 config.AddProfile(new TrainerProfile());
+                config.AddProfile(new MembershipProfile());
+                config.AddProfile(new SessionProfile());
             });
 
 

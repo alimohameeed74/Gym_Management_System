@@ -6,6 +6,7 @@ namespace Gym_Management_System.Repositories.Interfaces
     public interface ISessionRepository
     {
         Task<bool> AnyAsync(Expression<Func<Session, bool>> expression, CancellationToken ct = default);
+        Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default);
 
     }
 }

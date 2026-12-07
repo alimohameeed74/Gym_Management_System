@@ -18,5 +18,11 @@ namespace Gym_Management_System.Repositories.Classes
         {
             return await _dbContext.Sessions.AnyAsync(expression, ct);
         }
+
+        public async Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default)
+        {
+            return await _dbContext.Sessions.AsNoTracking()
+                .Include(s => s.Trainer).ToListAsync();
+        }
     }
 }

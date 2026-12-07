@@ -37,7 +37,7 @@ namespace Gym_Management_System.Profiles
                 .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.Memberships
                 .Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
                 .ForMember(dest => dest.EndDate, opt => opt.MapFrom(src => src.Memberships
-                .Any() ? src.Memberships.First().StartDate.ToShortDateString() : null))
+                .Any() ? src.Memberships.First().EndDate.ToShortDateString() : null))
                 .ForMember(dest => dest.Status, opt => opt.Ignore());
 
         }

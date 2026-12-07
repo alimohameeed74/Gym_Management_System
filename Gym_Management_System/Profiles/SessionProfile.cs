@@ -1,0 +1,27 @@
+﻿using AutoMapper;
+using Gym_Management_System.Entities.Classes;
+using Gym_Management_System.ViewModels.Sessions;
+
+namespace Gym_Management_System.Profiles
+{
+    public class SessionProfile:Profile
+    {
+        public SessionProfile()
+        {
+            SessionToSessionViewModel();
+        }
+
+        private void SessionToSessionViewModel()
+        {
+            CreateMap<Session, SessionViewModel>()
+             .ForMember(dest => dest.TrainerName,
+                opt => opt.MapFrom(src => src.Trainer.Name))
+            .ForMember(dest => dest.Status,
+                opt => opt.MapFrom(src =>
+                src.StartDate > DateTime.Now ? "Upcoming" :
+                src.EndDate < DateTime.Now ? "Completed" :
+            "Active"
+        ));
+        }
+    }
+}
