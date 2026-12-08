@@ -4,11 +4,12 @@ using Gym_Management_System.ViewModels.Sessions;
 
 namespace Gym_Management_System.Profiles
 {
-    public class SessionProfile:Profile
+    public class SessionProfile : Profile
     {
         public SessionProfile()
         {
             SessionToSessionViewModel();
+            SessionToSessionDetailsViewModel();
         }
 
         private void SessionToSessionViewModel()
@@ -23,5 +24,24 @@ namespace Gym_Management_System.Profiles
             "Active"
         ));
         }
+
+        private void SessionToSessionDetailsViewModel()
+        {
+            CreateMap<Session, SessionDetailsViewModel>()
+               .ForMember(dest => dest.Duration,
+                   opt => opt.MapFrom(src => src.EndDate - src.StartDate))
+               .ForMember(dest => dest.TimeRangeDisplay,
+                   opt => opt.MapFrom(src =>
+                       $"{src.StartDate:hh:mm tt} - {src.EndDate:hh:mm tt}"))
+
+                .ForMember(dest => dest.TrainerName,
+                opt => opt.MapFrom(src => src.Trainer.Name))
+                  .ForMember(dest => dest.Status,
+                    opt => opt.MapFrom(src =>
+                        src.StartDate > DateTime.Now ? "Upcoming" :
+                        src.EndDate < DateTime.Now ? "Completed" :
+                        "Ongoing"
+                ));
+        }
     }
-}
+}  

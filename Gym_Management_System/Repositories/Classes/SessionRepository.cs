@@ -24,5 +24,13 @@ namespace Gym_Management_System.Repositories.Classes
             return await _dbContext.Sessions.AsNoTracking()
                 .Include(s => s.Trainer).ToListAsync();
         }
+
+        public async Task<Session?> GetSessionById(int id, CancellationToken ct = default)
+        {
+            var session = await _dbContext.Sessions.AsNoTracking().Include(s => s.Trainer)
+                .FirstOrDefaultAsync(s => s.Id == id);
+            if (session is null) return null;
+            return session;
+        }
     }
 }

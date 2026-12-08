@@ -22,5 +22,13 @@ namespace Gym_Management_System.Services.Classes
             var sessions = await _sessionRepository.GetAllSessions(ct);
             return _mapper.Map<IEnumerable<Session>, IEnumerable<SessionViewModel>>(sessions);
         }
+
+        public async Task<SessionDetailsViewModel?> GellSessionByIdAsync(int id, CancellationToken ct = default)
+        {
+            var session = await _sessionRepository.GetSessionById(id, ct);
+            if (session is null) return null;
+            var session_ = _mapper.Map<Session, SessionDetailsViewModel>(session);
+            return session_;
+        }
     }
 }

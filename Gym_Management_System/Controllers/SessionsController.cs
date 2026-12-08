@@ -16,5 +16,19 @@ namespace Gym_Management_System.Controllers
             var sessions = await _sessionService.GellAllSessionsAsync();
             return View(sessions);
         }
+
+        public async Task<IActionResult> Details(int id,CancellationToken ct = default)
+        {
+            var session = await _sessionService.GellSessionByIdAsync(id, ct);
+            if(session is null)
+            {
+                TempData["ErrorMessage"] = "Can't Find Session.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return View(session);
+            }
+        }
     }
 }

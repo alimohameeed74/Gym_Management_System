@@ -7,6 +7,7 @@ namespace Gym_Management_System.Repositories.Interfaces
     {
         Task<bool> AnyAsync(Expression<Func<Session, bool>> expression, CancellationToken ct = default);
         Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default);
+        Task<Session?> GetSessionById(int id, CancellationToken ct = default);
 
     }
 }
