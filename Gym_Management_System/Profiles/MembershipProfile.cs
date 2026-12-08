@@ -11,6 +11,9 @@ namespace Gym_Management_System.Profiles
         public MembershipProfile()
         {
             MembershipToMembershipViewModel();
+            MemberToMemberSelectListViewModel();
+            PlanToPlanSelectListViewModel();
+            CreateMembershipToMembershipViewModel();
         }
 
         private void MembershipToMembershipViewModel()
@@ -24,6 +27,21 @@ namespace Gym_Management_System.Profiles
                     "Active"
                 ));
 
+        }
+
+        private void MemberToMemberSelectListViewModel()
+        {
+            CreateMap<Member, MemberSelectListViewModel>();
+
+        }
+        private void PlanToPlanSelectListViewModel()
+        {
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+        }
+        private void CreateMembershipToMembershipViewModel()
+        {
+            CreateMap<CreateMembershipViewModel,Membership>();
         }
     }
 }
