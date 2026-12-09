@@ -30,5 +30,37 @@ namespace Gym_Management_System.Controllers
                 return View(session);
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var session = await _sessionService.GellSessionByIdAsync(id,ct);
+            if(session is null)
+            {
+                TempData["ErrorMessage"] = "Session Not Found.";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return View(session);
+            }
+        }
+
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> ConfirmedDelete(int id, CancellationToken ct = default)
+        {
+            var result = await _sessionService.DeleteAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session Deleted Successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Can't Delete Session.";
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

@@ -19,6 +19,12 @@ namespace Gym_Management_System.Repositories.Classes
             return await _dbContext.Sessions.AnyAsync(expression, ct);
         }
 
+        public async Task<int> Delete(Session session, CancellationToken ct = default)
+        {
+            _dbContext.Sessions.Remove(session);
+            return await Update(ct);
+        }
+
         public async Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default)
         {
             return await _dbContext.Sessions.AsNoTracking()
@@ -31,6 +37,18 @@ namespace Gym_Management_System.Repositories.Classes
                 .FirstOrDefaultAsync(s => s.Id == id);
             if (session is null) return null;
             return session;
+        }
+        public async Task<int> Update(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
     }
 }

@@ -17,6 +17,14 @@ namespace Gym_Management_System.Services.Classes
             _sessionRepository = sessionRepository;
             _mapper = mapper;
         }
+
+        public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
+        {
+            var session = await _sessionRepository.GetSessionById(id);
+            if (session is null) return false;
+            return await _sessionRepository.Delete(session) > 0;
+        }
+
         public async Task<IEnumerable<SessionViewModel>> GellAllSessionsAsync(CancellationToken ct = default)
         {
             var sessions = await _sessionRepository.GetAllSessions(ct);

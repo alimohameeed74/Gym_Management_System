@@ -6,5 +6,6 @@ namespace Gym_Management_System.Services.Interfaces
     {
         Task<IEnumerable<SessionViewModel>> GellAllSessionsAsync(CancellationToken ct = default);
         Task<SessionDetailsViewModel?> GellSessionByIdAsync(int id,CancellationToken ct = default);
+        Task<bool> DeleteAsync(int id, CancellationToken ct = default);
     }
 }
