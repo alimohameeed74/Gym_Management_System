@@ -32,6 +32,11 @@ namespace Gym_Management_System.Repositories.Classes
             return await Update(ct);
         }
 
+        public async Task<int> Edit(CancellationToken ct = default)
+        {
+            return await Update(ct);
+        }
+
         public async Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default)
         {
             return await _dbContext.Sessions.AsNoTracking()
@@ -40,7 +45,7 @@ namespace Gym_Management_System.Repositories.Classes
 
         public async Task<Session?> GetSessionById(int id, CancellationToken ct = default)
         {
-            var session = await _dbContext.Sessions.AsNoTracking().Include(s => s.Trainer)
+            var session = await _dbContext.Sessions.Include(s => s.Trainer)
                 .FirstOrDefaultAsync(s => s.Id == id);
             if (session is null) return null;
             return session;

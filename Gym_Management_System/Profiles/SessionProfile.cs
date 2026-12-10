@@ -12,6 +12,8 @@ namespace Gym_Management_System.Profiles
             SessionToSessionDetailsViewModel();
             TrainerToTrainerSelectListViewModel();
             CreateSessionToSessionViewModel();
+            UpdateSessionViewModelToSession();
+            SessionToUpdateSessionViewModel();
         }
 
         private void SessionToSessionViewModel()
@@ -54,6 +56,16 @@ namespace Gym_Management_System.Profiles
         private void CreateSessionToSessionViewModel()
         {
             CreateMap<Session, CreateSessionViewModel>();
+
+        }
+        private void UpdateSessionViewModelToSession()
+        {
+            CreateMap<UpdateSessionViewModel, Session>();
+
+        }
+        private void SessionToUpdateSessionViewModel()
+        {
+            CreateMap<Session, UpdateSessionViewModel>();
 
         }
     }

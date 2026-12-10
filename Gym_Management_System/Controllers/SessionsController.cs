@@ -112,5 +112,51 @@ namespace Gym_Management_System.Controllers
             
 
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            ViewBag.Trainers = new SelectList(await _sessionService.GetTrainerListAsync(ct), "Id", "Name");
+            var session = await _sessionService.GetSessionByIdToUpdateAsync(id, ct);
+            if(session is null)
+            {
+                TempData["ErrorMessage"] = "Session not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(session);
+        }
+
+        [HttpPost]
+        [ActionName("Edit")]
+        public async Task<IActionResult> ConfirmedEdit([FromRoute] int id, UpdateSessionViewModel updatedSession, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Trainers = new SelectList(await _sessionService.GetTrainerListAsync(ct), "Id", "Name");
+                ModelState.AddModelError(string.Empty, "Can't Update Session.");
+                return View(updatedSession);
+            }
+            var originalSession = await _sessionService.GellSessionDetailsByIdAsync(id, ct);
+            if(originalSession is null)
+            {
+                TempData["ErrorMessage"] = "Can't Update Session.";
+                return RedirectToAction(nameof(Index));
+            }
+            originalSession.Description = updatedSession.Description;
+            originalSession.StartDate = updatedSession.StartDate ?? originalSession.StartDate;
+            originalSession.EndDate = updatedSession.EndDate ?? originalSession.EndDate;
+            originalSession.UpdatedAt = DateTime.Now;
+            originalSession.TrainerId = updatedSession.TrainerId;
+            var result = await _sessionService.EditAsync(originalSession, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session Updated Successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Can't Update Session.";
+
+            }
+             return RedirectToAction(nameof(Index));
+        }
     }
 }
