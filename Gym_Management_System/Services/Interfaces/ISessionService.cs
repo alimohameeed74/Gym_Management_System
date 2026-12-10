@@ -1,4 +1,5 @@
-﻿using Gym_Management_System.ViewModels.Sessions;
+﻿using Gym_Management_System.Entities.Classes;
+using Gym_Management_System.ViewModels.Sessions;
 
 namespace Gym_Management_System.Services.Interfaces
 {
@@ -7,5 +8,7 @@ namespace Gym_Management_System.Services.Interfaces
         Task<IEnumerable<SessionViewModel>> GellAllSessionsAsync(CancellationToken ct = default);
         Task<SessionDetailsViewModel?> GellSessionByIdAsync(int id,CancellationToken ct = default);
         Task<bool> DeleteAsync(int id, CancellationToken ct = default);
+        Task<bool> AddAsync(Session model, CancellationToken ct = default);
+        Task<IEnumerable<TrainerSelectListViewModel>> GetTrainerListAsync(CancellationToken ct = default);
     }
 }

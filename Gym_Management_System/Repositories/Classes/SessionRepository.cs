@@ -14,6 +14,13 @@ namespace Gym_Management_System.Repositories.Classes
         {
             _dbContext = dbContext;
         }
+
+        public async Task<int> Add(Session session, CancellationToken ct = default)
+        {
+            _dbContext.Sessions.Add(session);
+            return await Update(ct);
+        }
+
         public async Task<bool> AnyAsync(Expression<Func<Session, bool>> expression, CancellationToken ct = default)
         {
             return await _dbContext.Sessions.AnyAsync(expression, ct);

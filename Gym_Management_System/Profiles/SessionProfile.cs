@@ -10,6 +10,8 @@ namespace Gym_Management_System.Profiles
         {
             SessionToSessionViewModel();
             SessionToSessionDetailsViewModel();
+            TrainerToTrainerSelectListViewModel();
+            CreateSessionToSessionViewModel();
         }
 
         private void SessionToSessionViewModel()
@@ -42,6 +44,17 @@ namespace Gym_Management_System.Profiles
                         src.EndDate < DateTime.Now ? "Completed" :
                         "Ongoing"
                 ));
+        }
+
+        private void TrainerToTrainerSelectListViewModel()
+        {
+            CreateMap<Trainer, TrainerSelectListViewModel>();
+        }
+
+        private void CreateSessionToSessionViewModel()
+        {
+            CreateMap<Session, CreateSessionViewModel>();
+
         }
     }
 }  

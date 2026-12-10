@@ -9,6 +9,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<IEnumerable<Session>> GetAllSessions(CancellationToken ct = default);
         Task<Session?> GetSessionById(int id, CancellationToken ct = default);
         Task<int> Delete(Session session, CancellationToken ct = default);
+        Task<int> Add(Session session, CancellationToken ct = default);
         Task<int> Update(CancellationToken ct = default);
     }
 }
