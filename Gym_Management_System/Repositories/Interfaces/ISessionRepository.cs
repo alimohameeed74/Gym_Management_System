@@ -12,5 +12,8 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<int> Add(Session session, CancellationToken ct = default);
         Task<int> Update(CancellationToken ct = default);
         Task<int> Edit(CancellationToken ct = default);
+
+        Task<int> CountAsync(Expression<Func<Session, bool>>? expression = null, CancellationToken ct = default);
+
     }
 }

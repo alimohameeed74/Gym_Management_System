@@ -59,5 +59,10 @@ namespace Gym_Management_System.Repositories.Classes
                 return 0;
             }
         }
+
+        public async Task<int> CountAsync(Expression<Func<Membership, bool>>? expression = null, CancellationToken ct = default)
+        {
+            return expression is null ? await _dbContext.Memberships.CountAsync() : await _dbContext.Memberships.CountAsync(expression, ct);
+        }
     }
 }

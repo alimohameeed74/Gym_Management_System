@@ -14,6 +14,6 @@ namespace Gym_Management_System.Repositories.Interfaces
        
         Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default);
 
-
+        Task<int> CountAsync(Expression<Func<Member, bool>>? expression = null, CancellationToken ct = default);
     }
 }

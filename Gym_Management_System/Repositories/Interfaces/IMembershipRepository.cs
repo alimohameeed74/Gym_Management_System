@@ -12,5 +12,7 @@ namespace Gym_Management_System.Repositories.Interfaces
         Task<int> Add(Membership membership, CancellationToken ct = default);
         Task<int> Update(CancellationToken ct = default);
         Task<int> Delete(Membership membership, CancellationToken ct = default);
+        Task<int> CountAsync(Expression<Func<Membership, bool>>? expression = null, CancellationToken ct = default);
+
     }
 }

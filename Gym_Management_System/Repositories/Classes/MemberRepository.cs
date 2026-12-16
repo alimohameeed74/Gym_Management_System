@@ -66,5 +66,10 @@ namespace Gym_Management_System.Repositories.Classes
             _dbContext.Members.Update(updatedMember);
             return await Update(ct);
         }
+
+        public async Task<int> CountAsync(Expression<Func<Member, bool>>? expression = null, CancellationToken ct = default)
+        {
+            return expression is null ? await _dbContext.Members.CountAsync() : await _dbContext.Members.CountAsync(expression , ct);
+        }
     }
 }

@@ -2,6 +2,7 @@
 using Gym_Management_System.Entities.Classes;
 using Gym_Management_System.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Gym_Management_System.Repositories.Classes
 {
@@ -34,6 +35,11 @@ namespace Gym_Management_System.Repositories.Classes
                 Console.WriteLine(ex);
                 return 0;
             }
+        }
+
+        public async Task<int> CountAsync(Expression<Func<Plan, bool>>? expression = null, CancellationToken ct = default)
+        {
+            return expression is null ? await _dbContext.Plans.CountAsync() : await _dbContext.Plans.CountAsync(expression, ct);
         }
 
     }
