@@ -1,20 +1,36 @@
 using Gym_Management_System.Contexts;
+using Gym_Management_System.DataSeeding;
+using Gym_Management_System.Entities.Identity;
 using Gym_Management_System.Profiles;
 using Gym_Management_System.Repositories.Classes;
 using Gym_Management_System.Repositories.Interfaces;
 using Gym_Management_System.Services.Classes;
 using Gym_Management_System.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
 namespace Gym_Management_System
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public  static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(opt =>
+            {
+                opt.User.RequireUniqueEmail = true;
+                opt.Password.RequiredLength = 6;
+                opt.Lockout.MaxFailedAccessAttempts = 5;
+                opt.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+            })
+             .AddEntityFrameworkStores<AppDbContext>()
+             .AddDefaultTokenProviders();
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+            });
+
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<AppDbContext>(options =>
             {
@@ -61,8 +77,24 @@ namespace Gym_Management_System
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+
+                var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+                var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+                var logger = services.GetRequiredService<ILogger<Program>>();
+
+                await IdentityDataSeeding.SeedIdentityAsync(
+                    roleManager,
+                    userManager,
+                    logger
+                );
+            }
+
 
             app.Run();
         }

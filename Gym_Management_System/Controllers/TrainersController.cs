@@ -3,11 +3,13 @@ using Gym_Management_System.Services.Classes;
 using Gym_Management_System.Services.Interfaces;
 using Gym_Management_System.ViewModels.Members;
 using Gym_Management_System.ViewModels.Trainers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace Gym_Management_System.Controllers
 {
+    [Authorize]
     public class TrainersController : Controller
     {
         private readonly ITrainerService _trainerService;
