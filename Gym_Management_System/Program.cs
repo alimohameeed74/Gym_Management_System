@@ -1,6 +1,7 @@
 using Gym_Management_System.Contexts;
 using Gym_Management_System.DataSeeding;
 using Gym_Management_System.Entities.Identity;
+using Gym_Management_System.MailHelpers;
 using Gym_Management_System.Profiles;
 using Gym_Management_System.Repositories.Classes;
 using Gym_Management_System.Repositories.Interfaces;
@@ -17,6 +18,7 @@ namespace Gym_Management_System
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(opt =>
             {
                 opt.User.RequireUniqueEmail = true;
@@ -47,6 +49,7 @@ namespace Gym_Management_System
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IMailService, MailService>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(config =>
             {
